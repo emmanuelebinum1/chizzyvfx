@@ -89,7 +89,7 @@
       statCountries = Math.round(eased * 4);
       statViews = Math.round(eased * 27);
       statMonthly = Math.round(eased * 300);
-      statIgViews = Number((eased * 7.3).toFixed(1));
+      statIgViews = Math.round(eased * 200);
 
       if (t < 1) {
         requestAnimationFrame(tick);
@@ -99,17 +99,85 @@
         statCountries = 4;
         statViews = 27;
         statMonthly = 300;
-        statIgViews = 7.3;
+        statIgViews = 200;
       }
     };
 
     requestAnimationFrame(tick);
   }
 
+  // Hire Me on-page contact form state
+  let hireName = '';
+  let hireEmail = '';
+  let hireProjectType = 'Short-form Reels / Ads';
+  let hireCustomType = '';
+  const hireProjectOptions = [
+    'Short-form Reels / Ads',
+    'SaaS / Product Demo',
+    'VSL / Explainer',
+    'Long-form YouTube Video',
+    'Monthly Retainer / Full System',
+    'Custom'
+  ];
+  let hireMessage = '';
+  let isSendingHire = false;
+  let hireSent = false;
+  let hireError = '';
+
+  async function handleHireSubmit(e) {
+    if (e) e.preventDefault();
+    hireError = '';
+
+    if (!hireName.trim()) {
+      hireError = 'Please enter your name.';
+      return;
+    }
+    if (!hireEmail.trim() || !hireEmail.includes('@')) {
+      hireError = 'Please enter a valid email address.';
+      return;
+    }
+    if (!hireMessage.trim() || hireMessage.trim().length < 5) {
+      hireError = 'Please share a few details about your project.';
+      return;
+    }
+
+    const resolvedProjectType =
+      hireProjectType === 'Custom'
+        ? hireCustomType.trim() || 'Custom'
+        : hireProjectType;
+
+    isSendingHire = true;
+    try {
+      const response = await fetch('/api/hire-editor', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: hireName.trim(),
+          email: hireEmail.trim(),
+          projectType: resolvedProjectType,
+          message: hireMessage.trim()
+        })
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || 'Could not send message. Please try again.');
+      }
+      hireSent = true;
+      hireName = '';
+      hireEmail = '';
+      hireCustomType = '';
+      hireMessage = '';
+    } catch (err) {
+      hireError = err.message || 'Could not send message. You can also email amaefulechizuruoke@gmail.com directly.';
+    } finally {
+      isSendingHire = false;
+    }
+  }
+
   // Copy Email Feedback in Footer
   let emailCopied = false;
   async function copyEmail() {
-    const email = 'ifeanyichukwu892@gmail.com';
+    const email = 'amaefulechizuruoke@gmail.com';
     try {
       await navigator.clipboard.writeText(email);
     } catch {
@@ -197,6 +265,7 @@
     { id: 'vsl', label: 'VSLs' },
     { id: 'motion', label: 'Motion Design' },
     { id: 'explainer', label: 'Explainers' },
+    { id: 'ai', label: 'AI Video' },
     { id: 'other', label: 'Others' }
   ];
 
@@ -205,6 +274,7 @@
       id: 101,
       categories: ['shortform'],
       tone: 'amber',
+      vertical: true,
       youtubeId: 'HYCsT4kRNnY',
       url: 'https://youtube.com/shorts/HYCsT4kRNnY?feature=share',
       label: 'Short-form Reel',
@@ -219,6 +289,7 @@
       id: 102,
       categories: ['shortform', 'ads'],
       tone: 'amber',
+      vertical: true,
       youtubeId: 'o0fm6npYEGk',
       url: 'https://youtube.com/shorts/o0fm6npYEGk?feature=share',
       label: 'Short-form Reel · Ads',
@@ -235,6 +306,125 @@
         "The final result was a high-energy, engaging ad with a clear flow, strong visuals, and sound design that supported every stage of the message.",
         "This is what happens when editing meets marketing. You're not just putting clips together; you're thinking about the message, the audience, attention, and what gets people to take action. That's the difference between just editing a video and understanding what the video needs to achieve.",
         "If you want videos that combine strong editing with marketing strategy, you need me on your next project. Send me a DM. Check below for more proof of my work."
+      ]
+    },
+    {
+      id: 103,
+      categories: ['saas', 'motion'],
+      tone: 'lavender',
+      youtubeId: 'qxo_RI_ahBs',
+      url: 'https://youtu.be/qxo_RI_ahBs',
+      label: 'SaaS · Motion Design',
+      title: 'Learnable Product Launch Video',
+      summary: 'No brief, no script, no reference. Just one instruction: "I need a launch video for my tech product." That\'s exactly what this project was about.',
+      details: [
+        "If you need a product launch or demo video, this one's for you.",
+        "My process started with understanding the product and the brand's stage, identifying the core message, the problem the product solves, and how best to communicate its value.",
+        "From there, I developed a script built around viewer retention and clear messaging. Once the script was approved, I moved into storyboarding, animation, sound design, and compositing.",
+        "The result was more than just a well-edited video. The client got a launch asset that communicated the product clearly and served the purpose he had in mind, even though the project started with nothing more than a simple instruction.",
+        "If you need someone who can take your product from an idea to a video that sells its value, you need me on your next project. Send me a DM. Check below for more proof of my work."
+      ]
+    },
+    {
+      id: 104,
+      categories: ['shortform', 'ads'],
+      tone: 'amber',
+      vertical: true,
+      youtubeId: 'o0fm6npYEGk',
+      url: 'https://youtube.com/shorts/o0fm6npYEGk?feature=share',
+      label: 'Short-form Reel · Ads',
+      title: 'TikTok Shop Affiliate Ads Campaign',
+      summary: "If you produce talking head studio shot content, this is for you. The task was to turn the client's raw footage into an engaging ad for their TikTok Shop affiliate program.",
+      details: [
+        "I was given a reference video, creative brief, and script to follow, and my job was to make the ad engaging enough to hold attention and communicate the offer clearly.",
+        "I used clean, well-paced cuts for the A-roll, with strategic zoom-ins and zoom-outs, motion graphics, and text animations to highlight key points and keep viewers watching.",
+        "For the proof section, I used real pictures of the client's results instead of stock images or videos. This made the ad feel more authentic and gave viewers something real to connect with.",
+        "I finished the edit with sound design and background music that complemented the visuals and kept the video engaging.",
+        "The final result was a clean, engaging ad that followed the creative direction while keeping the focus on the product, the proof, and the offer. Still considering working with me? See my other proof of work."
+      ]
+    },
+    {
+      id: 105,
+      categories: ['shortform', 'ads'],
+      tone: 'amber',
+      vertical: true,
+      youtubeId: 'qGCsMSMs4rg',
+      url: 'https://youtube.com/shorts/qGCsMSMs4rg?feature=share',
+      label: 'Short-form Reel · Ads',
+      title: 'Content Specialist Content',
+      summary: 'This is one of my favourite personal projects. Everything from scripting and storytelling to editing and colour grading was handled by me.',
+      details: [
+        "The goal was simple: create a video that captures attention, tells a clear story, and gets the message across to the viewer.",
+        "Every part of the video, from the script to the final edit, was done with the message in mind.",
+        "If you want short-form videos that combine storytelling, strong editing, and creative direction, you need me on your next project. Send me a DM."
+      ]
+    },
+    {
+      id: 106,
+      categories: ['saas', 'motion'],
+      tone: 'lavender',
+      youtubeId: 'DV9ULyfFAKw',
+      url: 'https://youtu.be/DV9ULyfFAKw',
+      label: 'SaaS · Motion Design',
+      title: 'Linc Onboarding Video',
+      summary: "If you need motion design for your software launch, digital product, or online course, this one's for you. I handled the scripting, storyboarding, editing, and sound design for this project.",
+      details: [
+        "The problem was that the brand's existing onboarding sequence wasn't converting as well as it should. The solution was to rethink how users were introduced to the product.",
+        "I used outcome-driven messaging to show users what they would gain from completing each step, rather than simply telling them what to do. I also created a welcome motion video to set expectations and give users a clear idea of what questions to expect as they moved through the onboarding process.",
+        "The goal was to make the onboarding experience clearer, more engaging, and focused on getting users to take action.",
+        "This is how I approach editing: it's not just about making videos look good. It's about storytelling, understanding the problem, and creating videos that solve it.",
+        "If you need someone who understands both the creative and strategic side of video, you definitely need me on your team. Send me a DM."
+      ]
+    },
+    {
+      id: 107,
+      categories: ['vsl', 'explainer'],
+      tone: 'mint',
+      youtubeId: 'BiM5rJ5HMvM',
+      url: 'https://youtu.be/BiM5rJ5HMvM',
+      label: 'VSL · Explainer',
+      title: 'Forex Onboarding VSL',
+      summary: 'No footage, no creative brief, just a script. That was all I was given. The task was to create a high-converting VSL for an automated AI bot trading brand.',
+      details: [
+        "I handled the entire production, using AI tools to create a talking avatar for the video.",
+        "I started by generating an AI avatar that matched the brand's blue visual identity. From there, I handled video generation, voice and lip-syncing, A-roll editing, motion graphics, and text animations.",
+        "Since this was a VSL designed to move viewers closer to making a purchase, I didn't want it to feel like just another promotional video. I used live trading dashboard data to communicate the product's value and give viewers something tangible to look at.",
+        "Another important decision was avoiding generic stock footage. The brand needed to communicate professionalism and quality, so every visual choice had to support that positioning.",
+        "A quick tip: If you're positioning a brand as premium, be intentional about the visuals you use. Generic stock footage can easily take away from the quality you're trying to communicate.",
+        "And this was the final result. If you need a VSL, explainer, AI-generated video, product demo, or long-form and short-form content, you need me on your project."
+      ]
+    },
+    {
+      id: 108,
+      categories: ['shortform', 'ai', 'ads'],
+      tone: 'sky',
+      vertical: true,
+      youtubeId: 'byHGYmPos4Y',
+      url: 'https://youtu.be/byHGYmPos4Y',
+      label: 'Short-form Reel · AI Video',
+      title: 'AI Podcast Ads',
+      summary: "The task was to turn my client's image into a talking-head AI replica, placing them in a podcast studio alongside a host. I was provided with the creative brief, script, and reference style, and this was the final outcome.",
+      details: [
+        "The process involved generating the AI avatar, creating a multi-camera podcast scene, video generation, A-roll cuts, B-rolls, and sound design.",
+        "One of the biggest highlights of this project was the realism. From the studio setup to the camera angles and the final output, the goal was to make the AI-generated video feel as natural as possible. And I delivered.",
+        "AI isn't here just to replace existing workflows. It can make production faster, open up new creative possibilities, and help brands create content that would otherwise require a full production setup.",
+        "If you're a founder looking to explore AI video production or you need clean, engaging, high-retention edits like this, you need me on your next project. Send me a DM."
+      ]
+    },
+    {
+      id: 109,
+      categories: ['vsl', 'longform'],
+      tone: 'mint',
+      youtubeId: '9TD0GZrjj0w',
+      url: 'https://youtu.be/9TD0GZrjj0w',
+      label: 'VSL · Long-form',
+      title: 'Content Repurposing',
+      summary: 'This is one of my favourite projects. The goal was to create a high-converting VSL designed to drive conversions.',
+      details: [
+        "One thing worth understanding about VSLs is that they're built for business, not hyper edits or chasing retention at all costs. You're not creating content for a brainrot audience. You're speaking to people who have a specific problem and are actively looking for a solution.",
+        "That changes how you approach the edit.",
+        "The pacing, sound design, graphics, and animations need to serve the message rather than compete with it. Everything has to feel intentional, clear, and easy to follow without overwhelming the viewer.",
+        "That was the editing principle I followed throughout this project, and this was the final outcome. If you need a VSL that does more than look good, one that communicates your offer, speaks to your audience's pain points, and moves them towards a buying decision, you need me on your next project. Send me a DM."
       ]
     },
     {
@@ -293,16 +483,6 @@
       summary: 'Fast-paced edit built around a strong hook and tight pacing.'
     },
     {
-      id: 5,
-      categories: ['motion', 'saas'],
-      tone: 'lavender',
-      driveId: '1SitdphOcuoYCNINLrWZlkAQP2ISZEMju',
-      url: 'https://drive.google.com/file/d/1SitdphOcuoYCNINLrWZlkAQP2ISZEMju/view',
-      label: 'Motion Design',
-      title: 'Perfect Motion Showcase',
-      summary: 'Fluid graphics and kinetic typography.'
-    },
-    {
       id: 2,
       categories: ['saas', 'shortform'],
       tone: 'amber',
@@ -341,32 +521,15 @@
       label: 'Long-form Videos',
       title: 'Cash Practice Solution — AI in Healthcare',
       summary: 'Comprehensive video essay and breakdown detailing AI systems and modern practice workflows.'
-    },
-    {
-      id: 10,
-      categories: ['shortform', 'other'],
-      tone: 'amber',
-      instagramId: 'Dew8nbkNXY7',
-      url: 'https://www.instagram.com/reel/Dew8nbkNXY7/?xtok=MXBnMzl1dXRkeWpwdw==',
-      label: 'Short-form Reels',
-      title: 'High-Retention Instagram Reel #1',
-      summary: 'Short-form viral reel featuring dynamic zooms, seamless typography, and sound design.'
-    },
-    {
-      id: 11,
-      categories: ['shortform', 'other'],
-      tone: 'amber',
-      instagramId: 'DeglmgPN3OH',
-      url: 'https://www.instagram.com/reel/DeglmgPN3OH/?cplk=MThrbHZ6M212enY5Mw==',
-      label: 'Short-form Reels',
-      title: 'High-Retention Instagram Reel #2',
-      summary: 'Scroll-stopping Instagram reel edit engineered for high hook rate and audience watch time.'
     }
   ];
 
   $: filteredVideos = activeFilter === 'all'
     ? videoProjects
     : videoProjects.filter((p) => p.categories.includes(activeFilter));
+
+  $: filteredVerticalVideos = filteredVideos.filter((v) => v.vertical);
+  $: filteredLandscapeVideos = filteredVideos.filter((v) => !v.vertical);
 
   const marqueeItems = [
     'Premiere Pro',
@@ -473,14 +636,15 @@
           href="https://www.instagram.com/chizzyvfx/"
           target="_blank"
           rel="noopener noreferrer"
-          class="ha-resume-pill"
+          class="ha-ig-circle"
+          aria-label="Follow @chizzyvfx on Instagram"
+          title="Follow @chizzyvfx"
         >
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
             <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
             <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
           </svg>
-          <span>Follow @chizzyvfx</span>
         </a>
       </div>
     </div>
@@ -492,7 +656,7 @@
       <div class="ha-hero-content">
         <p class="ha-greeting">
           <span class="wave-hand" aria-hidden="true">👋</span>
-          <span>VIDEO EDITOR</span>
+          <span>I AM A</span>
         </p>
 
         <h1 class="ha-hero-title">
@@ -543,9 +707,8 @@
 
         <div class="ha-hero-cta-row">
           <a
-            href="/content-strategist"
+            href="#hire-form"
             class="ha-btn-primary"
-            on:click={(e) => handleNavigate(e, '/content-strategist')}
           >
             <span>Hire me as an editor</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -585,15 +748,15 @@
             <div class="ha-stat-trio">
               <div class="ha-stat-col">
                 <span class="ha-stat-big">{statPieces}+</span>
-                <span class="ha-stat-cap">edited pieces</span>
+                <span class="ha-stat-cap">Edited Pieces</span>
               </div>
               <div class="ha-stat-col">
                 <span class="ha-stat-big">{statYears} yrs</span>
-                <span class="ha-stat-cap">editing experience</span>
+                <span class="ha-stat-cap">Editing Experience</span>
               </div>
               <div class="ha-stat-col">
                 <span class="ha-stat-big">{statCountries}</span>
-                <span class="ha-stat-cap">client countries</span>
+                <span class="ha-stat-cap">Client Countries</span>
               </div>
             </div>
           </div>
@@ -616,15 +779,15 @@
             <div class="ha-stat-trio">
               <div class="ha-stat-col">
                 <span class="ha-stat-big">{statViews}K</span>
-                <span class="ha-stat-cap">views on one Esprē edit</span>
+                <span class="ha-stat-cap">Views On One Esprē Edit</span>
               </div>
               <div class="ha-stat-col">
                 <span class="ha-stat-big">{statMonthly}+</span>
-                <span class="ha-stat-cap">pieces a month, Esprē</span>
+                <span class="ha-stat-cap">Pieces A Month, Esprē</span>
               </div>
               <div class="ha-stat-col">
-                <span class="ha-stat-big">{statIgViews.toFixed(1)}K</span>
-                <span class="ha-stat-cap">IG views, last 30 days</span>
+                <span class="ha-stat-big">{statIgViews}K</span>
+                <span class="ha-stat-cap">Views Across All Social Platforms</span>
               </div>
             </div>
           </div>
@@ -637,11 +800,11 @@
       <div class="ha-container">
         <div class="ha-case-card">
           <a
-            href="https://www.instagram.com/reel/DagHXkEj0SW/?stkn=MW9qYXI3YTkwOHAzbg=="
+            href="https://youtu.be/iOw7PYt4OD8?si=rhkJrJk3RJNVueym"
             target="_blank"
             rel="noopener noreferrer"
             class="ha-case-media"
-            aria-label="Watch the Esprē Health reel"
+            aria-label="Watch the Esprē Health YouTube video"
           >
             <img src="/espre-youtube.jpg" alt="Esprē Health repurposing system showcase" />
             <div class="ha-case-media-scrim"></div>
@@ -661,7 +824,7 @@
             </p>
             <div class="ha-case-links">
               <a
-                href="https://www.instagram.com/reel/DagHXkEj0SW/?stkn=MW9qYXI3YTkwOHAzbg=="
+                href="https://www.instagram.com/reel/Dd9IwadFZq9/?bqrl=MXA1M3ZiNTdscmdrNg=="
                 target="_blank"
                 rel="noopener noreferrer"
                 class="ha-btn-primary"
@@ -673,7 +836,7 @@
                 class="ha-btn-outline"
                 on:click={(e) => handleNavigate(e, '/content-strategist')}
               >
-                <span>See the full system &rarr;</span>
+                <span>See the full system I used for them &rarr;</span>
               </a>
             </div>
           </div>
@@ -785,83 +948,157 @@
           </div>
         </div>
 
-        <!-- 2-Column Rounded Project Grid -->
-        <div class="ha-work-grid">
-          {#each filteredVideos as video (video.id)}
-            <article class="ha-work-card">
-              <div class="ha-video-frame">
-                {#if video.driveId}
-                  <iframe
-                    src="https://drive.google.com/file/d/{video.driveId}/preview"
-                    title={video.title}
-                    allow="autoplay; fullscreen"
-                    allowfullscreen
-                    loading="lazy"
-                  ></iframe>
-                {:else if video.youtubeId}
-                  <iframe
-                    src="https://www.youtube-nocookie.com/embed/{video.youtubeId}?rel=0&modestbranding=1"
-                    title={video.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowfullscreen
-                    loading="lazy"
-                  ></iframe>
-                {:else if video.instagramId}
-                  <iframe
-                    src="https://www.instagram.com/reel/{video.instagramId}/embed"
-                    title={video.title}
-                    allowtransparency="true"
-                    allowfullscreen
-                    loading="lazy"
-                  ></iframe>
-                {/if}
-              </div>
-
-              <div class="ha-work-body">
-                <div class="ha-work-meta">
-                  <span class="ha-cat-pill pill-{video.tone}">
-                    {video.label}
-                  </span>
-
-                  {#if video.url}
-                    <a
-                      href={video.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="ha-ext-pill"
-                      aria-label={`Open ${video.title}`}
-                    >
-                      <span>{video.driveId ? 'Drive' : video.instagramId ? 'Instagram' : 'YouTube'}</span>
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="7" y1="17" x2="17" y2="7"></line>
-                        <polyline points="7 7 17 7 17 17"></polyline>
-                      </svg>
-                    </a>
+        <!-- 9:16 Vertical Reels & Shorts Grid (cleanly aligned, zero puzzle gaps) -->
+        {#if filteredVerticalVideos.length > 0}
+          <div class="ha-work-group-head">
+            <span class="ha-eyebrow-label">SHORT-FORM REELS &amp; ADS (9:16)</span>
+          </div>
+          <div class="ha-vertical-grid">
+            {#each filteredVerticalVideos as video (video.id)}
+              <article class="ha-work-card ha-vertical-card">
+                <div class="ha-video-frame is-vertical">
+                  {#if video.driveId}
+                    <iframe
+                      src="https://drive.google.com/file/d/{video.driveId}/preview"
+                      title={video.title}
+                      allow="autoplay; fullscreen"
+                      allowfullscreen
+                      loading="lazy"
+                    ></iframe>
+                  {:else if video.youtubeId}
+                    <iframe
+                      src="https://www.youtube-nocookie.com/embed/{video.youtubeId}?rel=0&modestbranding=1"
+                      title={video.title}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowfullscreen
+                      loading="lazy"
+                    ></iframe>
                   {/if}
                 </div>
 
-                <h3 class="ha-card-h3">{video.title}</h3>
-                <p class="ha-card-desc">{video.summary}</p>
-                {#if video.details && video.details.length}
-                  {#if expandedCards[video.id]}
-                    <div class="ha-card-details">
-                      {#each video.details as para}
-                        <p class="ha-card-desc">{para}</p>
-                      {/each}
-                    </div>
+                <div class="ha-work-body">
+                  <div class="ha-work-meta">
+                    <span class="ha-cat-pill pill-{video.tone}">
+                      {video.label}
+                    </span>
+
+                    {#if video.url}
+                      <a
+                        href={video.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="ha-ext-pill"
+                        aria-label={`Open ${video.title}`}
+                      >
+                        <span>{video.driveId ? 'Drive' : 'YouTube'}</span>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <line x1="7" y1="17" x2="17" y2="7"></line>
+                          <polyline points="7 7 17 7 17 17"></polyline>
+                        </svg>
+                      </a>
+                    {/if}
+                  </div>
+
+                  <h3 class="ha-card-h3">{video.title}</h3>
+                  <p class="ha-card-desc">{video.summary}</p>
+                  {#if video.details && video.details.length}
+                    {#if expandedCards[video.id]}
+                      <div class="ha-card-details">
+                        {#each video.details as para}
+                          <p class="ha-card-desc">{para}</p>
+                        {/each}
+                      </div>
+                    {/if}
+                    <button
+                      type="button"
+                      class="ha-expand-btn"
+                      on:click={() => toggleCardDetails(video.id)}
+                    >
+                      {expandedCards[video.id] ? 'Show less ↑' : 'Read full breakdown ↓'}
+                    </button>
                   {/if}
-                  <button
-                    type="button"
-                    class="ha-expand-btn"
-                    on:click={() => toggleCardDetails(video.id)}
-                  >
-                    {expandedCards[video.id] ? 'Show less ↑' : 'Read full breakdown ↓'}
-                  </button>
-                {/if}
-              </div>
-            </article>
-          {/each}
-        </div>
+                </div>
+              </article>
+            {/each}
+          </div>
+        {/if}
+
+        <!-- 16:9 Widescreen Videos Grid (even 2-column rows) -->
+        {#if filteredLandscapeVideos.length > 0}
+          {#if filteredVerticalVideos.length > 0}
+            <div class="ha-work-group-head ha-work-group-spaced">
+              <span class="ha-eyebrow-label">SAAS, VSLS &amp; LONG-FORM (16:9)</span>
+            </div>
+          {/if}
+          <div class="ha-work-grid">
+            {#each filteredLandscapeVideos as video (video.id)}
+              <article class="ha-work-card">
+                <div class="ha-video-frame">
+                  {#if video.driveId}
+                    <iframe
+                      src="https://drive.google.com/file/d/{video.driveId}/preview"
+                      title={video.title}
+                      allow="autoplay; fullscreen"
+                      allowfullscreen
+                      loading="lazy"
+                    ></iframe>
+                  {:else if video.youtubeId}
+                    <iframe
+                      src="https://www.youtube-nocookie.com/embed/{video.youtubeId}?rel=0&modestbranding=1"
+                      title={video.title}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowfullscreen
+                      loading="lazy"
+                    ></iframe>
+                  {/if}
+                </div>
+
+                <div class="ha-work-body">
+                  <div class="ha-work-meta">
+                    <span class="ha-cat-pill pill-{video.tone}">
+                      {video.label}
+                    </span>
+
+                    {#if video.url}
+                      <a
+                        href={video.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="ha-ext-pill"
+                        aria-label={`Open ${video.title}`}
+                      >
+                        <span>{video.driveId ? 'Drive' : 'YouTube'}</span>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <line x1="7" y1="17" x2="17" y2="7"></line>
+                          <polyline points="7 7 17 7 17 17"></polyline>
+                        </svg>
+                      </a>
+                    {/if}
+                  </div>
+
+                  <h3 class="ha-card-h3">{video.title}</h3>
+                  <p class="ha-card-desc">{video.summary}</p>
+                  {#if video.details && video.details.length}
+                    {#if expandedCards[video.id]}
+                      <div class="ha-card-details">
+                        {#each video.details as para}
+                          <p class="ha-card-desc">{para}</p>
+                        {/each}
+                      </div>
+                    {/if}
+                    <button
+                      type="button"
+                      class="ha-expand-btn"
+                      on:click={() => toggleCardDetails(video.id)}
+                    >
+                      {expandedCards[video.id] ? 'Show less ↑' : 'Read full breakdown ↓'}
+                    </button>
+                  {/if}
+                </div>
+              </article>
+            {/each}
+          </div>
+        {/if}
 
         <!-- EXTRAS, INCLUDED WHEN YOU NEED THEM Callout (from PDF) -->
         <div class="ha-extras-card">
@@ -878,6 +1115,117 @@
           >
             <span>Need the whole system? See how I run a content system &rarr;</span>
           </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5.5 HIRE ME AS AN EDITOR — ON-PAGE EMAIL FORM -->
+    <section id="hire-form" class="ha-band ha-band-alt">
+      <div class="ha-container">
+        <div class="ha-hire-card">
+          <div class="ha-hire-header">
+            <span class="ha-eyebrow-label">HIRE ME AS AN EDITOR</span>
+            <h2 class="ha-h2">Tell me about your project.</h2>
+            <p class="ha-subtitle">
+              Fill in your details below and it goes straight to my inbox at <strong>amaefulechizuruoke@gmail.com</strong>.
+            </p>
+          </div>
+
+          {#if hireSent}
+            <div class="ha-hire-success">
+              <div class="ha-success-badge">✓</div>
+              <h3>Message sent!</h3>
+              <p>Thanks for reaching out. I'll review your project details and reply to your email shortly.</p>
+              <button
+                type="button"
+                class="ha-btn-outline"
+                on:click={() => (hireSent = false)}
+              >
+                Send another message
+              </button>
+            </div>
+          {:else}
+            <form class="ha-hire-form" on:submit|preventDefault={handleHireSubmit}>
+              <div class="ha-form-row">
+                <div class="ha-field">
+                  <label for="hire-name">Your Name</label>
+                  <input
+                    id="hire-name"
+                    type="text"
+                    bind:value={hireName}
+                    placeholder="e.g. Alex Morgan"
+                    required
+                    disabled={isSendingHire}
+                  />
+                </div>
+                <div class="ha-field">
+                  <label for="hire-email">Your Email</label>
+                  <input
+                    id="hire-email"
+                    type="email"
+                    bind:value={hireEmail}
+                    placeholder="alex@brand.com"
+                    required
+                    disabled={isSendingHire}
+                  />
+                </div>
+              </div>
+
+              <div class="ha-field">
+                <span class="ha-field-label" id="hire-type-label">What do you need edited?</span>
+                <div class="ha-type-pills" role="radiogroup" aria-labelledby="hire-type-label">
+                  {#each hireProjectOptions as opt}
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked={hireProjectType === opt}
+                      class="ha-type-pill"
+                      class:selected={hireProjectType === opt}
+                      disabled={isSendingHire}
+                      on:click={() => (hireProjectType = opt)}
+                    >
+                      {opt}
+                    </button>
+                  {/each}
+                </div>
+                {#if hireProjectType === 'Custom'}
+                  <input
+                    id="hire-custom-type"
+                    type="text"
+                    class="ha-custom-type-input"
+                    bind:value={hireCustomType}
+                    placeholder="Type what you need edited (e.g. Documentary, Podcast, Launch Film)..."
+                    disabled={isSendingHire}
+                  />
+                {/if}
+              </div>
+
+              <div class="ha-field">
+                <label for="hire-message">Project Details</label>
+                <textarea
+                  id="hire-message"
+                  rows="4"
+                  bind:value={hireMessage}
+                  placeholder="Share your goals, timeline, reference links, or volume of videos..."
+                  required
+                  disabled={isSendingHire}
+                ></textarea>
+              </div>
+
+              {#if hireError}
+                <p class="ha-hire-error">{hireError}</p>
+              {/if}
+
+              <div class="ha-hire-submit-row">
+                <button type="submit" class="ha-btn-primary" disabled={isSendingHire}>
+                  <span>{isSendingHire ? 'Sending...' : 'Send Inquiry →'}</span>
+                </button>
+                <a href="mailto:amaefulechizuruoke@gmail.com" class="ha-direct-mail-link">
+                  Or email amaefulechizuruoke@gmail.com directly
+                </a>
+              </div>
+            </form>
+          {/if}
         </div>
       </div>
     </section>
@@ -957,10 +1305,10 @@
                 </svg>
               </a>
               <a
-                href="mailto:ifeanyichukwu892@gmail.com"
+                href="mailto:amaefulechizuruoke@gmail.com"
                 class="ha-social-circle"
-                aria-label="Email"
-                title="Send Email"
+                aria-label="Email amaefulechizuruoke@gmail.com"
+                title="Send Email to amaefulechizuruoke@gmail.com"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
@@ -1018,11 +1366,10 @@
 
   <!-- Floating Quick Connect Button (bottom-right like helloabdullah.com) -->
   <a
-    href="/content-strategist"
+    href="#hire-form"
     class="ha-fab"
     aria-label="Hire Chizzy"
     title="Hire me as an editor"
-    on:click={(e) => handleNavigate(e, '/content-strategist')}
   >
     <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
@@ -1213,25 +1560,23 @@
     transform: scale(1.05);
   }
 
-  .ha-resume-pill {
+  .ha-ig-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    color: #ffffff;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    height: 44px;
-    padding: 0 18px;
-    border-radius: 9999px;
-    background: var(--ha-pill-bg);
-    color: var(--ha-ink);
+    justify-content: center;
     text-decoration: none;
-    font-size: 0.88rem;
-    font-weight: 600;
-    white-space: nowrap;
-    transition: background-color 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 4px 14px rgba(220, 39, 67, 0.32);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
-  .ha-resume-pill:hover {
-    background: var(--ha-border);
-    transform: translateY(-1px);
+  .ha-ig-circle:hover {
+    transform: translateY(-2px) scale(1.06);
+    box-shadow: 0 8px 20px rgba(220, 39, 67, 0.42);
   }
 
   /* ========================
@@ -1772,10 +2117,34 @@
     font-weight: 600;
   }
 
+  .ha-work-group-head {
+    margin-bottom: 18px;
+  }
+
+  .ha-work-group-spaced {
+    margin-top: 52px;
+  }
+
+  /* Centered Vertical 9:16 Grid — symmetrical even with odd counts */
+  .ha-vertical-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  .ha-vertical-card {
+    flex: 0 1 360px;
+    width: 100%;
+    max-width: 380px;
+  }
+
   .ha-work-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 24px;
+    align-items: stretch;
   }
 
   .ha-work-card {
@@ -1800,6 +2169,11 @@
     border-radius: 18px;
     overflow: hidden;
     background: #0d0f17;
+  }
+
+  .ha-video-frame.is-vertical {
+    aspect-ratio: 9 / 16;
+    width: 100%;
   }
 
   .ha-video-frame iframe {
@@ -1900,12 +2274,14 @@
     opacity: 0.75;
   }
 
-  /* Extras Callout Banner */
+  /* Extras Callout Banner (high-contrast, glare-free) */
   .ha-extras-card {
     margin-top: 44px;
     padding: 36px 40px;
     border-radius: 32px;
-    background: var(--pastel-sky);
+    background: var(--ha-surface);
+    border: 1px solid var(--ha-border);
+    box-shadow: 0 10px 30px rgba(0, 113, 227, 0.08);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1924,6 +2300,183 @@
     line-height: 1.4;
     color: var(--ha-ink);
     margin: 0;
+  }
+
+  /* ========================
+     5.5 HIRE ME ON-PAGE FORM
+  ======================== */
+  .ha-hire-card {
+    max-width: 780px;
+    margin: 0 auto;
+    background: var(--ha-surface);
+    border: 1px solid var(--ha-border);
+    border-radius: 36px;
+    padding: 48px 44px;
+    box-shadow: 0 18px 48px rgba(0, 113, 227, 0.08);
+  }
+
+  .ha-hire-header {
+    text-align: center;
+    margin-bottom: 34px;
+  }
+
+  .ha-hire-header strong {
+    color: var(--ha-ink);
+    font-weight: 600;
+  }
+
+  .ha-hire-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .ha-form-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .ha-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ha-field label,
+  .ha-field-label {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--ha-ink);
+  }
+
+  .ha-type-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ha-type-pill {
+    padding: 10px 18px;
+    border-radius: 9999px;
+    border: 1px solid var(--ha-border);
+    background: var(--ha-bg-alt);
+    color: var(--ha-muted);
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .ha-type-pill:hover {
+    color: var(--ha-ink);
+    border-color: var(--ha-btn-bg);
+  }
+
+  .ha-type-pill.selected {
+    background: var(--ha-btn-bg);
+    color: var(--ha-btn-ink);
+    border-color: var(--ha-btn-bg);
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(0, 113, 227, 0.28);
+  }
+
+  .ha-custom-type-input {
+    margin-top: 8px;
+  }
+
+  .ha-field input,
+  .ha-field textarea {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 14px;
+    border: 1px solid var(--ha-border);
+    background: var(--ha-bg-alt);
+    color: var(--ha-ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .ha-field textarea {
+    resize: vertical;
+    min-height: 112px;
+  }
+
+  .ha-field input:focus,
+  .ha-field textarea:focus {
+    border-color: var(--ha-btn-bg);
+    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.16);
+  }
+
+  .ha-hire-error {
+    color: #ef4444;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin: 0;
+  }
+
+  .ha-hire-submit-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 6px;
+  }
+
+  .ha-hire-submit-row button {
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-body);
+  }
+
+  .ha-direct-mail-link {
+    font-size: 0.88rem;
+    color: var(--ha-muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .ha-direct-mail-link:hover {
+    color: var(--ha-ink);
+  }
+
+  .ha-hire-success {
+    text-align: center;
+    padding: 20px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .ha-success-badge {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(52, 199, 89, 0.16);
+    color: #22c55e;
+    font-size: 1.6rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ha-hire-success h3 {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    margin: 0;
+    color: var(--ha-ink);
+  }
+
+  .ha-hire-success p {
+    margin: 0 0 8px;
+    color: var(--ha-muted);
+    max-width: 440px;
   }
 
   /* ========================
@@ -2002,13 +2555,13 @@
   }
 
   .ha-footer-card {
-    background: radial-gradient(circle at 50% 0%, rgba(0, 113, 227, 0.28) 0%, #091121 62%);
+    background: #0a1222;
     color: #ffffff;
-    border: 1px solid rgba(41, 151, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 40px;
     padding: 84px 36px 48px;
     text-align: center;
-    box-shadow: 0 24px 60px rgba(0, 113, 227, 0.16);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
   }
 
   .ha-footer-content {
@@ -2024,7 +2577,7 @@
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #9ca3af;
+    color: #93c5fd;
     margin-bottom: 16px;
   }
 
@@ -2040,7 +2593,7 @@
 
   .ha-footer-sub {
     font-size: 1.02rem;
-    color: #a3a3a3;
+    color: #d1d5db;
     max-width: 560px;
     margin: 0 0 34px;
     line-height: 1.55;
@@ -2215,63 +2768,80 @@
 
   @media (max-width: 768px) {
     .ha-header {
-      height: 74px;
+      height: 66px;
     }
 
     .ha-header-inner,
     .ha-container {
-      padding: 0 22px;
+      padding: 0 18px;
+    }
+
+    .ha-brand-name {
+      font-size: 1.15rem;
+    }
+
+    .ha-icon-circle,
+    .ha-ig-circle {
+      width: 38px;
+      height: 38px;
     }
 
     .ha-hero {
-      padding: 112px 22px 0;
+      padding: 96px 18px 0;
       min-height: auto;
     }
 
     .ha-hero-content {
-      padding-bottom: 44px;
+      padding-bottom: 28px;
     }
 
     .ha-greeting {
-      font-size: 0.82rem;
-      margin-bottom: 16px;
+      font-size: 0.74rem;
+      margin-bottom: 12px;
     }
 
     .ha-hero-title {
-      font-size: clamp(32px, 8.8vw, 48px);
-      line-height: 1.1;
-      letter-spacing: -0.035em;
-      margin-bottom: 26px;
-      gap: 4px;
+      font-size: clamp(27px, 7.6vw, 40px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+      gap: 2px;
     }
 
     .ha-role-tabs {
-      gap: 8px;
-      margin-bottom: 22px;
+      gap: 7px;
+      margin-bottom: 16px;
     }
 
     .ha-role-tab {
-      height: 44px;
-      min-width: 44px;
-      padding: 0 13px;
-      font-size: 0.88rem;
+      height: 40px;
+      min-width: 40px;
+      padding: 0 11px;
+      font-size: 0.82rem;
     }
 
     .ha-role-tab.expanded {
-      padding: 0 18px;
+      padding: 0 15px;
     }
 
     .ha-hero-tagline {
-      font-size: 0.98rem;
-      line-height: 1.65;
-      margin-bottom: 32px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      margin-bottom: 22px;
       padding: 0 4px;
+    }
+
+    .ha-btn-primary,
+    .ha-btn-outline {
+      min-height: 45px;
+      padding: 11px 20px;
+      font-size: 0.88rem;
     }
 
     .ha-hero-cta-row {
       width: 100%;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .ha-hero-cta-row .ha-btn-primary,
@@ -2280,47 +2850,54 @@
     }
 
     .ha-hero-banner-stage {
-      padding: 0 0 36px;
-      margin-top: 8px;
+      padding: 0 0 28px;
+      margin-top: 6px;
     }
 
     .ha-hero-banner-frame {
-      border-radius: 20px;
+      border-radius: 18px;
     }
 
-    /* Generous section breathing room on mobile */
+    /* Clean, balanced section rhythm on mobile */
     .ha-band {
-      padding: 76px 0;
+      padding: 48px 0;
     }
 
     .ha-section-head {
-      margin-bottom: 36px;
+      margin-bottom: 28px;
+    }
+
+    .ha-eyebrow-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
     }
 
     .ha-h2 {
-      font-size: clamp(28px, 7.5vw, 38px);
-      line-height: 1.12;
-      margin-bottom: 12px;
+      font-size: clamp(22px, 6.2vw, 30px);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
     }
 
     .ha-subtitle {
-      font-size: 0.96rem;
-      line-height: 1.6;
+      font-size: 0.88rem;
+      line-height: 1.55;
     }
 
-    /* Compact Horizontal Stats inside Proof Cards (like PDF) */
+    /* Compact Horizontal Stats inside Proof Cards */
     .ha-proof-bento {
-      gap: 14px;
+      gap: 12px;
     }
 
     .ha-proof-card {
-      padding: 20px 18px;
-      border-radius: 24px;
+      padding: 18px 16px;
+      border-radius: 22px;
     }
 
     .ha-stat-trio {
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      gap: 8px;
       margin-top: 4px;
     }
 
@@ -2328,27 +2905,31 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 4px;
+      gap: 3px;
       padding-bottom: 0;
       border-bottom: none;
     }
 
     .ha-stat-big {
-      font-size: 1.45rem;
+      font-size: 1.3rem;
     }
 
     .ha-stat-cap {
-      font-size: 0.74rem;
-      line-height: 1.3;
+      font-size: 0.7rem;
+      line-height: 1.28;
       text-align: center;
+    }
+
+    .ha-proof-note {
+      font-size: 0.84rem;
     }
 
     .ha-industry-pills {
       flex-wrap: nowrap;
       overflow-x: auto;
       scrollbar-width: none;
-      gap: 7px;
-      margin: 4px 0 12px;
+      gap: 6px;
+      margin: 4px 0 10px;
     }
 
     .ha-industry-pills::-webkit-scrollbar {
@@ -2356,41 +2937,42 @@
     }
 
     .ha-industry-pills .ha-cat-pill {
-      padding: 5px 12px;
-      font-size: 0.76rem;
+      padding: 5px 11px;
+      font-size: 0.74rem;
       flex-shrink: 0;
     }
 
-    /* Featured Case Study — full-width large video card on mobile */
+    /* Featured Case Study */
     .ha-case-card {
       padding: 12px;
-      border-radius: 26px;
-      gap: 20px;
+      border-radius: 22px;
+      gap: 16px;
     }
 
     .ha-case-media {
-      border-radius: 18px;
+      border-radius: 16px;
     }
 
     .ha-case-body {
-      padding: 4px 8px 10px;
-      gap: 14px;
+      padding: 2px 6px 8px;
+      gap: 10px;
     }
 
     .ha-case-title {
-      font-size: 1.65rem;
-      line-height: 1.18;
+      font-size: 1.32rem;
+      line-height: 1.2;
     }
 
     .ha-case-desc {
-      font-size: 0.96rem;
-      line-height: 1.65;
+      font-size: 0.88rem;
+      line-height: 1.55;
     }
 
     .ha-case-links {
       flex-direction: column;
       width: 100%;
-      gap: 12px;
+      gap: 9px;
+      margin-top: 4px;
     }
 
     .ha-case-links .ha-btn-primary,
@@ -2398,11 +2980,11 @@
       width: 100%;
     }
 
-    /* Editing Skills Hub — compact 2x2 horizontal grid on mobile */
+    /* Editing Skills Hub — compact 2x2 grid */
     .ha-tools-hub {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      gap: 10px;
       align-items: stretch;
     }
 
@@ -2413,44 +2995,44 @@
     .ha-tools-center {
       grid-column: 1 / -1;
       order: -1;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .ha-tool-cluster {
       background: var(--ha-surface);
-      border-radius: 20px;
-      padding: 14px 12px;
-      gap: 10px;
+      border-radius: 18px;
+      padding: 12px 10px;
+      gap: 8px;
       justify-content: flex-start;
     }
 
     .ha-cluster-pill {
       order: -1;
-      padding: 6px 12px;
-      font-size: 0.76rem;
-      gap: 5px;
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      gap: 4px;
     }
 
     .ha-skill-chips {
-      gap: 6px;
+      gap: 5px;
     }
 
     .ha-skill-chip {
-      padding: 6px 11px;
-      font-size: 0.76rem;
+      padding: 5px 10px;
+      font-size: 0.74rem;
       box-shadow: none;
     }
 
-    /* Horizontal scrollable filter strip — prevents 3-row pill clutter */
+    /* Horizontal scrollable filter strip */
     .ha-filter-bar {
       flex-wrap: nowrap;
       justify-content: flex-start;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      gap: 10px;
-      margin: 26px -22px 0;
-      padding: 4px 22px;
+      gap: 8px;
+      margin: 20px -18px 0;
+      padding: 4px 18px;
     }
 
     .ha-filter-bar::-webkit-scrollbar {
@@ -2459,114 +3041,195 @@
 
     .ha-filter-pill {
       flex-shrink: 0;
-      padding: 10px 18px;
+      padding: 8px 15px;
+      font-size: 0.82rem;
     }
 
     /* Video Cards */
+    .ha-work-group-spaced {
+      margin-top: 34px;
+    }
+
     .ha-work-grid {
       grid-template-columns: 1fr;
-      gap: 24px;
+      gap: 18px;
+    }
+
+    .ha-vertical-grid {
+      gap: 18px;
     }
 
     .ha-work-card {
-      padding: 16px;
-      border-radius: 26px;
-      gap: 16px;
+      padding: 13px;
+      border-radius: 22px;
+      gap: 12px;
     }
 
     .ha-work-body {
-      padding: 2px 6px 8px;
-      gap: 10px;
+      padding: 2px 4px 6px;
+      gap: 8px;
     }
 
     .ha-card-h3 {
-      font-size: 1.18rem;
+      font-size: 1.05rem;
     }
 
     .ha-card-desc {
-      font-size: 0.93rem;
-      line-height: 1.6;
+      font-size: 0.86rem;
+      line-height: 1.55;
     }
 
-    /* Extras Callout */
+    .ha-expand-btn {
+      font-size: 0.82rem;
+    }
+
+    /* Extras Callout — sleek, editorial, compact */
     .ha-extras-card {
-      margin-top: 36px;
-      padding: 28px 22px;
-      border-radius: 28px;
-      gap: 22px;
+      margin-top: 28px;
+      padding: 20px 18px;
+      border-radius: 22px;
+      gap: 16px;
     }
 
     .ha-extras-list {
-      font-size: 1.1rem;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 500;
       line-height: 1.55;
     }
 
     .ha-extras-card .ha-btn-primary {
       width: 100%;
+      min-height: 44px;
+      padding: 11px 16px;
+      font-size: 0.84rem;
+      border-radius: 16px;
+    }
+
+    /* Hire Form on mobile */
+    .ha-hire-card {
+      padding: 24px 18px;
+      border-radius: 22px;
+    }
+
+    .ha-hire-header {
+      margin-bottom: 22px;
+    }
+
+    .ha-form-row {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .ha-hire-form {
+      gap: 16px;
+    }
+
+    .ha-type-pill {
+      padding: 8px 14px;
+      font-size: 0.82rem;
+    }
+
+    .ha-hire-submit-row {
+      flex-direction: column;
+      align-items: stretch;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .ha-hire-submit-row .ha-btn-primary {
+      width: 100%;
+    }
+
+    .ha-direct-mail-link {
+      font-size: 0.82rem;
     }
 
     /* Marquee */
     .ha-marquee-band {
-      padding: 22px 0;
+      padding: 18px 0;
+    }
+
+    .ha-marquee-item {
+      font-size: 1.1rem;
     }
 
     .ha-marquee-fade {
-      width: 64px;
+      width: 52px;
     }
 
-    /* Footer with bottom room for FAB */
+    /* Footer Card — refined typography & spacing */
     .ha-footer-outer {
-      padding: 48px 0 96px;
+      padding: 36px 0 84px;
     }
 
     .ha-footer-card {
-      border-radius: 30px;
-      padding: 56px 22px 40px;
+      border-radius: 24px;
+      padding: 36px 18px 28px;
+    }
+
+    .ha-footer-eyebrow {
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
     }
 
     .ha-footer-h2 {
-      font-size: 1.7rem;
-      line-height: 1.18;
+      font-size: 1.32rem;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
     }
 
     .ha-footer-sub {
-      font-size: 0.95rem;
-      margin-bottom: 28px;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      margin-bottom: 22px;
     }
 
     .ha-footer-btns {
       width: 100%;
       flex-direction: column;
-      gap: 12px;
+      gap: 9px;
+      margin-bottom: 24px;
     }
 
     .ha-btn-white,
     .ha-btn-dark-outline {
       width: 100%;
-      min-height: 50px;
+      min-height: 44px;
       height: auto;
-      padding: 13px 22px;
+      padding: 10px 18px;
+      font-size: 0.86rem;
+    }
+
+    .ha-footer-socials {
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .ha-social-circle {
+      width: 38px;
+      height: 38px;
     }
 
     .ha-footer-nav {
-      gap: 10px 12px;
-      font-size: 0.85rem;
+      gap: 8px 10px;
+      font-size: 0.8rem;
+      margin-bottom: 18px;
+    }
+
+    .ha-footer-bottom {
+      padding-top: 16px;
+      font-size: 0.76rem;
+      gap: 4px 16px;
     }
 
     .ha-fab {
-      bottom: 20px;
-      right: 20px;
-      width: 48px;
-      height: 48px;
-    }
-  }
-
-  @media (max-width: 440px) {
-    .ha-resume-pill span {
-      display: none;
-    }
-    .ha-resume-pill {
-      padding: 0 13px;
+      bottom: 18px;
+      right: 18px;
+      width: 44px;
+      height: 44px;
     }
   }
 </style>

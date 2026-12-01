@@ -60,6 +60,15 @@
   let heroBannerScale = 0.84;
   let isScrolled = false;
   let activeSection = 'results';
+  let isMobileMenuOpen = false;
+
+  function toggleMobileMenu() {
+    isMobileMenuOpen = !isMobileMenuOpen;
+  }
+
+  function closeMobileMenu() {
+    isMobileMenuOpen = false;
+  }
 
   // Animated accelerating stat counters (triggered when #results enters view)
   let resultsEl = null;
@@ -330,8 +339,8 @@
       categories: ['shortform', 'ads'],
       tone: 'amber',
       vertical: true,
-      youtubeId: 'o0fm6npYEGk',
-      url: 'https://youtube.com/shorts/o0fm6npYEGk?feature=share',
+      youtubeId: 'U3iam-3kKd0',
+      url: 'https://youtube.com/shorts/U3iam-3kKd0?feature=share',
       label: 'Short-form Reel · Ads',
       title: 'TikTok Shop Affiliate Ads Campaign',
       summary: "If you produce talking head studio shot content, this is for you. The task was to turn the client's raw footage into an engaging ad for their TikTok Shop affiliate program.",
@@ -632,22 +641,47 @@
           {/if}
         </button>
 
-        <a
-          href="https://www.instagram.com/chizzyvfx/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="ha-ig-circle"
-          aria-label="Follow @chizzyvfx on Instagram"
-          title="Follow @chizzyvfx"
+        <!-- Mobile Hamburger Menu Toggle -->
+        <button
+          type="button"
+          class="ha-menu-toggle"
+          on:click={toggleMobileMenu}
+          aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={isMobileMenuOpen}
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-          </svg>
-        </a>
+          {#if isMobileMenuOpen}
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          {:else}
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          {/if}
+        </button>
       </div>
     </div>
+
+    <!-- Retractable Mobile Navigation Menu -->
+    {#if isMobileMenuOpen}
+      <div class="ha-mobile-drawer">
+        <nav class="ha-mobile-nav" aria-label="Mobile navigation">
+          <a
+            href="/"
+            class="ha-mobile-link"
+            on:click={(e) => { e.preventDefault(); closeMobileMenu(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+          >
+            Home
+          </a>
+          <a href="#work" class="ha-mobile-link" class:active={activeSection === 'work'} on:click={closeMobileMenu}>Works</a>
+          <a href="#hire-form" class="ha-mobile-link" on:click={closeMobileMenu}>Hire Me</a>
+          <a href="#social" class="ha-mobile-link" class:active={activeSection === 'social'} on:click={closeMobileMenu}>Socials</a>
+        </nav>
+      </div>
+    {/if}
   </header>
 
   <main>
@@ -786,8 +820,8 @@
                 <span class="ha-stat-cap">Pieces A Month, Esprē</span>
               </div>
               <div class="ha-stat-col">
-                <span class="ha-stat-big">{statIgViews}K</span>
-                <span class="ha-stat-cap">Views Across All Social Platforms</span>
+                <span class="ha-stat-big">{statIgViews}K+</span>
+                <span class="ha-stat-cap">Views Across All Social Platforms For Esprē</span>
               </div>
             </div>
           </div>
@@ -832,9 +866,9 @@
                 <span>Watch the reel &rarr;</span>
               </a>
               <a
-                href="/content-strategist"
+                href="/content-strategist#work"
                 class="ha-btn-outline"
-                on:click={(e) => handleNavigate(e, '/content-strategist')}
+                on:click={(e) => handleNavigate(e, '/content-strategist#work')}
               >
                 <span>See the full system I used for them &rarr;</span>
               </a>
@@ -1271,14 +1305,6 @@
                 <span>Follow @chizzyvfx</span>
               </a>
 
-              <a
-                href="/content-strategist"
-                class="ha-btn-dark-outline"
-                on:click={(e) => handleNavigate(e, '/content-strategist')}
-              >
-                <span>See the full system &rarr;</span>
-              </a>
-
               <button type="button" class="ha-btn-dark-outline" on:click={copyEmail}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
@@ -1560,23 +1586,79 @@
     transform: scale(1.05);
   }
 
-  .ha-ig-circle {
+  /* Mobile Hamburger Toggle & Retractable Drawer */
+  .ha-menu-toggle {
+    display: none;
     width: 44px;
     height: 44px;
     border-radius: 9999px;
-    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-    color: #ffffff;
-    display: inline-flex;
+    border: 1px solid var(--ha-border);
+    background: var(--ha-pill-bg);
+    color: var(--ha-ink);
     align-items: center;
     justify-content: center;
-    text-decoration: none;
-    box-shadow: 0 4px 14px rgba(220, 39, 67, 0.32);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
   }
 
-  .ha-ig-circle:hover {
-    transform: translateY(-2px) scale(1.06);
-    box-shadow: 0 8px 20px rgba(220, 39, 67, 0.42);
+  .ha-menu-toggle:hover {
+    transform: scale(1.04);
+  }
+
+  .ha-mobile-drawer {
+    position: absolute;
+    top: 100%;
+    left: 16px;
+    right: 16px;
+    margin-top: 8px;
+    padding: 10px;
+    border-radius: 20px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.16);
+    animation: drawerDrop 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  :global([data-theme='dark']) .ha-mobile-drawer {
+    background: #111827;
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
+  }
+
+  @keyframes drawerDrop {
+    from {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .ha-mobile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .ha-mobile-link {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: var(--ha-ink);
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .ha-mobile-link:hover,
+  .ha-mobile-link.active {
+    background: var(--ha-surface-muted);
+    color: var(--ha-btn-bg);
+    font-weight: 600;
   }
 
   /* ========================
@@ -2555,13 +2637,13 @@
   }
 
   .ha-footer-card {
-    background: #0a1222;
+    background: linear-gradient(145deg, #0d2552 0%, #09152b 52%, #0c234d 100%);
     color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(147, 197, 253, 0.22);
     border-radius: 40px;
     padding: 84px 36px 48px;
     text-align: center;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+    box-shadow: 0 24px 60px rgba(0, 35, 95, 0.28);
   }
 
   .ha-footer-content {
@@ -2743,6 +2825,10 @@
       display: none;
     }
 
+    .ha-menu-toggle {
+      display: inline-flex;
+    }
+
     .ha-proof-bento {
       grid-template-columns: 1fr;
     }
@@ -2781,7 +2867,7 @@
     }
 
     .ha-icon-circle,
-    .ha-ig-circle {
+    .ha-menu-toggle {
       width: 38px;
       height: 38px;
     }

@@ -31,10 +31,24 @@
     if (e && typeof e.preventDefault === 'function') {
       e.preventDefault();
     }
-    if (currentRoute !== to) {
+    const [rawPath, hashPart] = to.split('#');
+    const targetRoute = (rawPath || '/').toLowerCase().replace(/\/$/, '') || '/';
+
+    if (currentRoute !== targetRoute || hashPart) {
       window.history.pushState({}, '', to);
-      currentRoute = to;
-      window.scrollTo(0, 0);
+      currentRoute = targetRoute;
+      if (hashPart) {
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            const el = document.getElementById(hashPart);
+            if (el) {
+              el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }, 80);
+        });
+      } else {
+        window.scrollTo(0, 0);
+      }
     }
   }
 

@@ -358,7 +358,6 @@
       <div class="nav-links">
         <a href="#services" class="nav-item">Services</a>
         <a href="#process" class="nav-item">Process</a>
-        <a href="#pricing" class="nav-item">Pricing</a>
         <a href="#work" class="nav-item">Work</a>
       </div>
 
@@ -746,73 +745,6 @@
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Pricing Section (Apple Style Tiers) -->
-  <section id="pricing" class="pricing-section">
-    <div class="section-container">
-      <div class="section-header">
-        <span class="section-eyebrow">Fair Performance Model</span>
-        <h2>Pricing — we start low, and earn our way up.</h2>
-        <p class="section-sub">We're result-focused, so we start below our normal rate and only increase it once your content hits specific, tracked metrics.</p>
-      </div>
-
-      <!-- Comparison Callout -->
-      <div class="pricing-comparison apple-card">
-        <div class="comp-col traditional">
-          <span class="comp-tag">Traditional Setup</span>
-          <div class="strikethrough-price">₦750k+</div>
-          <p>SMM + Video Editor + Scriptwriter, separately managed & paid.</p>
-        </div>
-
-        <div class="comp-arrow">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </div>
-
-        <div class="comp-col chizzy">
-          <span class="comp-tag active-tag">Starting With Us</span>
-          <div class="chizzy-price">₦350k<span>/mo</span></div>
-          <p>One unified specialist team, zero management overhead, full execution.</p>
-        </div>
-      </div>
-
-      <!-- Tier Selection Cards -->
-      <div class="tiers-container">
-        {#each tiers as tier, index}
-          <button 
-            type="button"
-            class="tier-row apple-card {selectedTier === index ? 'selected' : ''}"
-            on:click={() => selectedTier = index}
-          >
-            <div class="tier-price-col">
-              <span class="tier-amount">{tier.price}</span>
-              <span class="tier-period">{tier.period}</span>
-            </div>
-
-            <div class="tier-info-col">
-              <div class="tier-title-row">
-                <span class="tier-name">{tier.name}</span>
-                {#if tier.popular}
-                  <span class="tier-pill">Current Starting Tier</span>
-                {/if}
-              </div>
-              <p class="tier-metric">{tier.metric}</p>
-            </div>
-
-            <div class="tier-scope-col">
-              <span class="scope-text">{tier.scope}</span>
-            </div>
-          </button>
-        {/each}
-      </div>
-
-      <p class="pricing-disclaimer">
-        Leads are tracked through the funnel and links we build and run for you — you get a report showing exactly where every view and lead came from.
-      </p>
     </div>
   </section>
 
@@ -1703,7 +1635,6 @@
           <a href="/" on:click={(e) => handleLinkClick(e, '/')}>Portfolio</a>
           <a href="#services">Services</a>
           <a href="#process">Process</a>
-          <a href="#pricing">Pricing</a>
           <a href="#work">Work</a>
           <a href="#contact">Contact</a>
         </div>

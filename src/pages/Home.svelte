@@ -185,6 +185,18 @@
 
   // Copy Email Feedback in Footer
   let emailCopied = false;
+  let footerVideoEl = null;
+  let isFooterVideoMuted = true;
+
+  function toggleFooterVideoMute() {
+    isFooterVideoMuted = !isFooterVideoMuted;
+    if (footerVideoEl) {
+      footerVideoEl.muted = isFooterVideoMuted;
+      if (!isFooterVideoMuted && footerVideoEl.paused) {
+        footerVideoEl.play().catch(() => {});
+      }
+    }
+  }
   async function copyEmail() {
     const email = 'amaefulechizuruoke@gmail.com';
     try {
@@ -479,6 +491,22 @@
         "I followed the brand's blue visual identity throughout the video, using motion graphics, text animations, and visual elements to communicate the message and keep the content engaging.",
         "Unlike projects where you have talking-head footage or B-roll to work with, this required building almost every visual from scratch. It wasn't the easiest project, but I got it done and delivered.",
         "If you need long-form videos that go beyond basic cuts and stock footage, you need me on your next project. Send me a DM."
+      ]
+    },
+    {
+      id: 110,
+      categories: ['longform', 'motion'],
+      tone: 'lavender',
+      youtubeId: 'LB0M9PH5f78',
+      url: 'https://youtu.be/LB0M9PH5f78',
+      label: 'Long-form · Motion Design',
+      title: 'Attention Long-form Content',
+      summary: 'The goal was to create an engaging long-form video around the concept of attention and communicate the ideas in a way that was easy to follow.',
+      details: [
+        "I used real footage of Alex Hormozi and Naval Ravikant to support the storytelling, bringing their perspectives into the narrative. I also created custom motion graphics to explain key points, simplify ideas, and give the viewer a better visual understanding of the message.",
+        "Sound design played an important role too, helping the visuals flow naturally and giving different sections the right feel.",
+        "The result was a long-form video that combined real-world footage, custom graphics, storytelling, and sound design to keep the message clear and engaging.",
+        "If you need long-form content that combines strong storytelling, custom motion graphics, and intentional editing, you need me on your next project. Send me a DM."
       ]
     },
     {
@@ -1282,10 +1310,11 @@
       </div>
     </div>
 
-    <!-- 7. SOCIAL PORTFOLIO & DARK ROUNDED FOOTER CARD (#0D0F17) -->
+    <!-- 7. SOCIAL PORTFOLIO & DARK ROUNDED FOOTER CARD (#0D0F17) + SIDE VIDEO -->
     <footer id="social" class="ha-footer-outer">
       <div class="ha-container">
-        <div class="ha-footer-card">
+        <div class="ha-footer-showcase-grid">
+          <div class="ha-footer-card">
           <div class="ha-footer-content">
             <span class="ha-footer-eyebrow">MY SOCIAL PAGE IS PART OF MY PORTFOLIO</span>
             <h2 class="ha-footer-h2">
@@ -1385,6 +1414,42 @@
               <span>&copy; 2026 ChizzyVFX. All rights reserved.</span>
             </div>
           </div>
+        </div>
+
+        <!-- Side Video Showcase (starts muted with unmute toggle) -->
+        <div class="ha-footer-video-card">
+          <video
+            bind:this={footerVideoEl}
+            src="/social-showcase.mp4"
+            class="ha-footer-video"
+            autoplay
+            loop
+            muted
+            playsinline
+          ></video>
+          <button
+            type="button"
+            class="ha-video-mute-btn"
+            on:click={toggleFooterVideoMute}
+            aria-label={isFooterVideoMuted ? 'Unmute video' : 'Mute video'}
+          >
+            {#if isFooterVideoMuted}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+              </svg>
+              <span>Unmute</span>
+            {:else}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+              <span>Mute</span>
+            {/if}
+          </button>
+        </div>
         </div>
       </div>
     </footer>
@@ -2636,14 +2701,67 @@
     padding: 56px 0 40px;
   }
 
+  .ha-footer-showcase-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+    gap: 24px;
+    align-items: stretch;
+  }
+
   .ha-footer-card {
     background: linear-gradient(145deg, #0d2552 0%, #09152b 52%, #0c234d 100%);
     color: #ffffff;
     border: 1px solid rgba(147, 197, 253, 0.22);
     border-radius: 40px;
-    padding: 84px 36px 48px;
+    padding: 72px 36px 44px;
     text-align: center;
     box-shadow: 0 24px 60px rgba(0, 35, 95, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ha-footer-video-card {
+    position: relative;
+    border-radius: 40px;
+    overflow: hidden;
+    background: #060b16;
+    border: 1px solid rgba(147, 197, 253, 0.22);
+    box-shadow: 0 24px 60px rgba(0, 35, 95, 0.28);
+    min-height: 440px;
+  }
+
+  .ha-footer-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .ha-video-mute-btn {
+    position: absolute;
+    bottom: 18px;
+    right: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 16px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(9, 21, 43, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .ha-video-mute-btn:hover {
+    background: rgba(0, 113, 227, 0.92);
+    transform: translateY(-1px);
   }
 
   .ha-footer-content {
@@ -2849,6 +2967,19 @@
 
     .ha-tools-center {
       order: -1;
+    }
+
+    .ha-footer-showcase-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .ha-footer-video-card {
+      max-width: 340px;
+      width: 100%;
+      margin: 0 auto;
+      aspect-ratio: 9 / 16;
+      min-height: 0;
+      border-radius: 26px;
     }
   }
 

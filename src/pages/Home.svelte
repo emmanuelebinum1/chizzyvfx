@@ -185,18 +185,6 @@
 
   // Copy Email Feedback in Footer
   let emailCopied = false;
-  let footerVideoEl = null;
-  let isFooterVideoMuted = true;
-
-  function toggleFooterVideoMute() {
-    isFooterVideoMuted = !isFooterVideoMuted;
-    if (footerVideoEl) {
-      footerVideoEl.muted = isFooterVideoMuted;
-      if (!isFooterVideoMuted && footerVideoEl.paused) {
-        footerVideoEl.play().catch(() => {});
-      }
-    }
-  }
   async function copyEmail() {
     const email = 'amaefulechizuruoke@gmail.com';
     try {
@@ -1310,12 +1298,12 @@
       </div>
     </div>
 
-    <!-- 7. SOCIAL PORTFOLIO & DARK ROUNDED FOOTER CARD (#0D0F17) + SIDE VIDEO -->
+    <!-- 7. SOCIAL PORTFOLIO & DARK ROUNDED FOOTER CARD (#0D0F17) WITH VIDEO INSIDE -->
     <footer id="social" class="ha-footer-outer">
       <div class="ha-container">
-        <div class="ha-footer-showcase-grid">
-          <div class="ha-footer-card">
-          <div class="ha-footer-content">
+        <div class="ha-footer-card">
+          <div class="ha-footer-inner-grid">
+            <div class="ha-footer-content">
             <span class="ha-footer-eyebrow">MY SOCIAL PAGE IS PART OF MY PORTFOLIO</span>
             <h2 class="ha-footer-h2">
               I share my editing process and workflows, and teach editors how to go pro.
@@ -1343,58 +1331,75 @@
               </button>
             </div>
 
-            <!-- Circular Social / Page Links -->
-            <div class="ha-footer-socials">
-              <a
-                href="https://www.instagram.com/chizzyvfx/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="ha-social-circle"
-                aria-label="Instagram"
-                title="Instagram @chizzyvfx"
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                </svg>
-              </a>
-              <a
-                href="mailto:amaefulechizuruoke@gmail.com"
-                class="ha-social-circle"
-                aria-label="Email amaefulechizuruoke@gmail.com"
-                title="Send Email to amaefulechizuruoke@gmail.com"
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                  <polyline points="22,6 12,13 2,6"></polyline>
-                </svg>
-              </a>
-              <a
-                href="/content-strategist"
-                class="ha-social-circle"
-                aria-label="Content System"
-                title="Content Strategist Team"
-                on:click={(e) => handleNavigate(e, '/content-strategist')}
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-                </svg>
-              </a>
-              <a
-                href="/optin"
-                class="ha-social-circle"
-                aria-label="Free Content Blueprint"
-                title="Free Content Blueprint"
-                on:click={(e) => handleNavigate(e, '/optin')}
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                </svg>
-              </a>
+              <!-- Circular Social / Page Links -->
+              <div class="ha-footer-socials">
+                <a
+                  href="https://www.instagram.com/chizzyvfx/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="ha-social-circle"
+                  aria-label="Instagram"
+                  title="Instagram @chizzyvfx"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                </a>
+                <a
+                  href="mailto:amaefulechizuruoke@gmail.com"
+                  class="ha-social-circle"
+                  aria-label="Email amaefulechizuruoke@gmail.com"
+                  title="Send Email to amaefulechizuruoke@gmail.com"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </a>
+                <a
+                  href="/content-strategist"
+                  class="ha-social-circle"
+                  aria-label="Content System"
+                  title="Content Strategist Team"
+                  on:click={(e) => handleNavigate(e, '/content-strategist')}
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                  </svg>
+                </a>
+                <a
+                  href="/optin"
+                  class="ha-social-circle"
+                  aria-label="Free Content Blueprint"
+                  title="Free Content Blueprint"
+                  on:click={(e) => handleNavigate(e, '/optin')}
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                  </svg>
+                </a>
+              </div>
             </div>
 
+            <!-- Seamlessly Blended Video Showcase Inside Card (permanently muted) -->
+            <div class="ha-footer-video-card">
+              <video
+                src="/social-showcase.mp4"
+                class="ha-footer-video"
+                autoplay
+                loop
+                muted
+                playsinline
+              ></video>
+              <div class="ha-footer-video-blend" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Full-width Footer Nav & Copyright Bar -->
+          <div class="ha-footer-bar">
             <div class="ha-footer-nav">
               <a href="#results">Results</a>
               <span class="dot">&bull;</span>
@@ -1408,48 +1413,11 @@
               <span class="dot">&bull;</span>
               <a href="/optin" on:click={(e) => handleNavigate(e, '/optin')}>Free Blueprint</a>
             </div>
-
             <div class="ha-footer-bottom">
               <span>Chizzy. &mdash; Video Editor</span>
               <span>&copy; 2026 ChizzyVFX. All rights reserved.</span>
             </div>
           </div>
-        </div>
-
-        <!-- Side Video Showcase (starts muted with unmute toggle) -->
-        <div class="ha-footer-video-card">
-          <video
-            bind:this={footerVideoEl}
-            src="/social-showcase.mp4"
-            class="ha-footer-video"
-            autoplay
-            loop
-            muted
-            playsinline
-          ></video>
-          <button
-            type="button"
-            class="ha-video-mute-btn"
-            on:click={toggleFooterVideoMute}
-            aria-label={isFooterVideoMuted ? 'Unmute video' : 'Mute video'}
-          >
-            {#if isFooterVideoMuted}
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                <line x1="23" y1="9" x2="17" y2="15"></line>
-                <line x1="17" y1="9" x2="23" y2="15"></line>
-              </svg>
-              <span>Unmute</span>
-            {:else}
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-              </svg>
-              <span>Mute</span>
-            {/if}
-          </button>
-        </div>
         </div>
       </div>
     </footer>
@@ -2701,34 +2669,42 @@
     padding: 56px 0 40px;
   }
 
-  .ha-footer-showcase-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
-    gap: 24px;
-    align-items: stretch;
+  .ha-footer-card {
+    background: linear-gradient(135deg, #0b1e44 0%, #09152b 52%, #081226 100%);
+    color: #ffffff;
+    border: 1px solid rgba(147, 197, 253, 0.2);
+    border-radius: 40px;
+    padding: 52px 52px 34px;
+    box-shadow: 0 24px 60px rgba(0, 35, 95, 0.28);
+    overflow: hidden;
   }
 
-  .ha-footer-card {
-    background: linear-gradient(145deg, #0d2552 0%, #09152b 52%, #0c234d 100%);
-    color: #ffffff;
-    border: 1px solid rgba(147, 197, 253, 0.22);
-    border-radius: 40px;
-    padding: 72px 36px 44px;
-    text-align: center;
-    box-shadow: 0 24px 60px rgba(0, 35, 95, 0.28);
-    display: flex;
+  .ha-footer-inner-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(240px, 310px);
+    gap: 48px;
     align-items: center;
-    justify-content: center;
+  }
+
+  .ha-footer-content {
+    max-width: 620px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
   }
 
   .ha-footer-video-card {
     position: relative;
-    border-radius: 40px;
+    border-radius: 26px;
     overflow: hidden;
-    background: #060b16;
-    border: 1px solid rgba(147, 197, 253, 0.22);
-    box-shadow: 0 24px 60px rgba(0, 35, 95, 0.28);
-    min-height: 440px;
+    background: #09152b;
+    aspect-ratio: 9 / 16;
+    width: 100%;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+    -webkit-mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, #000 76%, transparent 100%);
+    mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, #000 76%, transparent 100%);
   }
 
   .ha-footer-video {
@@ -2738,38 +2714,25 @@
     display: block;
   }
 
-  .ha-video-mute-btn {
+  .ha-footer-video-blend {
     position: absolute;
-    bottom: 18px;
-    right: 18px;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 9px 16px;
-    border-radius: 9999px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    background: rgba(9, 21, 43, 0.78);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    color: #ffffff;
-    font-family: var(--font-body);
-    font-size: 0.84rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.2s ease;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, rgba(9, 21, 43, 0.55) 0%, transparent 28%),
+      linear-gradient(0deg, rgba(8, 18, 38, 0.65) 0%, transparent 32%),
+      linear-gradient(180deg, rgba(9, 21, 43, 0.35) 0%, transparent 20%);
   }
 
-  .ha-video-mute-btn:hover {
-    background: rgba(0, 113, 227, 0.92);
-    transform: translateY(-1px);
-  }
-
-  .ha-footer-content {
-    max-width: 780px;
-    margin: 0 auto;
+  .ha-footer-bar {
+    margin-top: 38px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
     display: flex;
-    flex-direction: column;
     align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px 24px;
   }
 
   .ha-footer-eyebrow {
@@ -2802,10 +2765,10 @@
   .ha-footer-btns {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 12px;
     flex-wrap: wrap;
-    margin-bottom: 34px;
+    margin-bottom: 28px;
   }
 
   .ha-btn-white {
@@ -2855,9 +2818,9 @@
   .ha-footer-socials {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 12px;
-    margin-bottom: 34px;
+    margin-bottom: 28px;
   }
 
   .ha-social-circle {
@@ -2882,11 +2845,11 @@
   .ha-footer-nav {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     flex-wrap: wrap;
-    gap: 10px 14px;
-    margin-bottom: 24px;
-    font-size: 0.88rem;
+    gap: 8px 12px;
+    margin-bottom: 0;
+    font-size: 0.85rem;
   }
 
   .ha-footer-nav a {
@@ -2899,15 +2862,15 @@
   .ha-footer-nav .dot { color: #52525b; }
 
   .ha-footer-bottom {
-    width: 100%;
-    padding-top: 22px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    width: auto;
+    padding-top: 0;
+    border-top: none;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-end;
     flex-wrap: wrap;
-    gap: 8px 28px;
-    font-size: 0.84rem;
+    gap: 8px 20px;
+    font-size: 0.82rem;
     color: #888894;
   }
 
@@ -2969,17 +2932,15 @@
       order: -1;
     }
 
-    .ha-footer-showcase-grid {
-      grid-template-columns: 1fr;
+    .ha-footer-inner-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(190px, 250px);
+      gap: 24px;
     }
 
     .ha-footer-video-card {
-      max-width: 340px;
       width: 100%;
-      margin: 0 auto;
       aspect-ratio: 9 / 16;
-      min-height: 0;
-      border-radius: 26px;
+      border-radius: 22px;
     }
   }
 
@@ -3375,14 +3336,43 @@
       width: 52px;
     }
 
-    /* Footer Card — refined typography & spacing */
+    /* Footer Card — clean stacked layout inside the card on mobile */
     .ha-footer-outer {
       padding: 36px 0 84px;
     }
 
     .ha-footer-card {
       border-radius: 24px;
-      padding: 36px 18px 28px;
+      padding: 20px 18px 24px;
+    }
+
+    .ha-footer-inner-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .ha-footer-video-card {
+      order: -1;
+      width: 100%;
+      max-width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 18px;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    .ha-footer-content {
+      align-items: center;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .ha-footer-btns {
+      justify-content: center;
+    }
+
+    .ha-footer-socials {
+      justify-content: center;
     }
 
     .ha-footer-eyebrow {
@@ -3420,9 +3410,18 @@
       font-size: 0.86rem;
     }
 
+    .ha-footer-bar {
+      margin-top: 22px;
+      padding-top: 18px;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
     .ha-footer-socials {
       gap: 10px;
-      margin-bottom: 22px;
+      margin-bottom: 0;
     }
 
     .ha-social-circle {
@@ -3431,15 +3430,15 @@
     }
 
     .ha-footer-nav {
-      gap: 8px 10px;
-      font-size: 0.8rem;
-      margin-bottom: 18px;
+      justify-content: center;
+      gap: 6px 10px;
+      font-size: 0.78rem;
     }
 
     .ha-footer-bottom {
-      padding-top: 16px;
-      font-size: 0.76rem;
-      gap: 4px 16px;
+      font-size: 0.74rem;
+      gap: 4px 14px;
+      justify-content: center;
     }
 
     .ha-fab {
